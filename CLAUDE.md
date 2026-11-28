@@ -10,6 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Single test file: `node --env-file=.env.test --test tests/app.test.js`
 - Single test by name: `node --env-file=.env.test --test --test-name-pattern="health" tests/`
 - `npm run lint` / `npm run lint:fix` — ESLint (flat config in `eslint.config.js`)
+- `npm run seed:superadmin -- --email <email> [--password <pw>] [--name <name>]` — create or promote a super admin (the password can come from `SUPERADMIN_PASSWORD` instead). It is the only way to create the first super admin; the logic is `seedSuperAdmin()` in `src/services/admin.service.js`.
 
 `npm run dev`/`npm start` need a reachable MongoDB at `MONGODB_URI` and a `JWT_ACCESS_SECRET` (config throws at import without it, except in test). Tests don't need MongoDB: they use `mongodb-memory-server`, which downloads a `mongod` binary on first run.
 
@@ -37,5 +38,6 @@ No build step. Plain JavaScript, ES modules (`"type": "module"`), so relative im
   - Super admins who aren't members get a synthetic `req.membership` with `role: 'owner'` and `viaSuperAdmin: true`, which is never saved.
   - Roles are reloaded from `Membership` on every request and are never stored in the JWT.
   - Rules that depend on the target member (only owners manage owners/admins, the org must keep at least one owner, members may leave) live in `org.service.js` (`assertCanManage`, `assertNotLastOwner`), not in middleware.
+- Platform admin (`/api/v1/admin`): the whole router sits behind `authenticate` and `requireSuperAdmin`. `admin.service.js` blocks super admins from disabling or demoting themselves, and revokes all refresh tokens when it disables a user.
 - DB tests: call `setupTestDB()` from `tests/helpers/db.js` at the top of the test file. It starts an in-memory MongoDB for that file, syncs indexes, and empties every collection before each test.
 - Config: all env access goes through `src/config/index.js`, which is read once at import time. Set `NODE_ENV` before the process starts (that's why tests use `.env.test` instead of setting it in code).

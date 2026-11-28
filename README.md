@@ -24,6 +24,7 @@ Health check: `GET /api/v1/health`
 | `npm start`     | Start the server                             |
 | `npm test`      | Run tests (`node:test` + supertest)          |
 | `npm run lint`  | Lint with ESLint                             |
+| `npm run seed:superadmin -- --email <email> --password <pw>` | Create the first super admin, or promote an existing user (password may also be set via `SUPERADMIN_PASSWORD`) |
 
 ## Environment variables
 
