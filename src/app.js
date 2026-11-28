@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
+import cookieParser from 'cookie-parser';
 import config from './config/index.js';
 import routes from './routes/index.js';
 import notFound from './middleware/notFound.js';
@@ -11,8 +12,10 @@ export function createApp() {
   const app = express();
 
   app.use(helmet());
-  app.use(cors({ origin: config.corsOrigin }));
+  // credentials: true lets the browser send/receive the refresh-token cookie.
+  app.use(cors({ origin: config.corsOrigin, credentials: true }));
   app.use(express.json());
+  app.use(cookieParser());
   if (!config.isTest) {
     app.use(morgan(config.isProduction ? 'combined' : 'dev'));
   }

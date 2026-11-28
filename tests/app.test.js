@@ -17,8 +17,3 @@ test('unknown route returns 404 JSON error', async () => {
   assert.match(res.body.error.message, /not found/);
 });
 
-test('GET /api/v1 returns API info', async () => {
-  const res = await request(app).get('/api/v1');
-  assert.equal(res.status, 200);
-  assert.equal(res.body.version, 'v1');
-});

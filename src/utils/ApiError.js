@@ -21,4 +21,12 @@ export default class ApiError extends Error {
   static notFound(message = 'Not found') {
     return new ApiError(404, message);
   }
+
+  static tooManyRequests(message = 'Too many requests') {
+    return new ApiError(429, message);
+  }
+
+  static conflict(message = 'Conflict', details) {
+    return new ApiError(409, message, details);
+  }
 }
